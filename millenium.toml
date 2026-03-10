@@ -1,0 +1,23 @@
+# /etc/systemd/system/millenium.service
+
+[Unit]
+Description=Millenium Mining Pool
+After=network.target redis.service postgresql.service bitcoind.service
+
+[Service]
+User=username
+Group=username
+WorkingDirectory=/home/username/your-pool-folder
+ExecStart=/usr/bin/node index.js
+Restart=always
+RestartSec=10
+StandardOutput=syslog
+StandardError=syslog
+SyslogIdentifier=node-pool
+
+[Security]
+CapabilityBoundingSet=
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

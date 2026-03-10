@@ -1,0 +1,33 @@
+{
+  "name": "millenium-pool",
+  "version": "1.0.0",
+  "description": "Millenium Mining Pool",
+  "main": "bin/pool.js",
+  "scripts": {
+    "start": "NODE_ENV=production node bin/pool.js",
+    "dev": "NODE_ENV=development node bin/pool.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abrocklesby/millenium-pool.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/abrocklesby/millenium-pool/issues"
+  },
+  "homepage": "https://github.com/abrocklesby/millenium-pool#readme",
+  "dependencies": {
+    "axios": "^1.13.6",
+    "bcrypto": "^5.5.2",
+    "dotenv": "^17.3.1",
+    "ioredis": "^5.10.0",
+    "pg": "^8.20.0",
+    "pino": "^10.3.1"
+  },
+  "devDependencies": {
+    "pino-pretty": "^13.1.3"
+  }
+}

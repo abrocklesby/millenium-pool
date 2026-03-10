@@ -1,0 +1,52 @@
+networks:
+  mainet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16
+          gateway: 172.20.0.1
+
+services:
+  postgres:
+    image: postgres:18.3-trixie
+    container_name: postgres
+    restart: unless-stopped
+    networks:
+      mining:
+        ipv4_address: 172.20.1.10
+    environment:
+      POSTGRES_DB: miningcore
+      POSTGRES_USER: miningcore
+      POSTGRES_PASSWORD: miningcore
+    ports:
+      - 5432:5432
+    volumes:
+      - pgdata:/var/lib/postgressql/data
+      - init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER}"]
+      interval: 10s
+      timeout: 30s
+      retries: 5
+
+  redis:
+    image: redis:8.6.1-trixie
+    container_name: redis
+    restart: unless-stopped
+    networks:
+      mining:
+        ipv4_address: 172.20.1.20
+    ports:
+      - 6379:6379
+    volumes:
+      - redis:/data
+    command: redis-server
+    healthcheck:
+      test: ["CMD", "redis-clig", "--raw", "incr", "ping"]
+      interval: 10s
+      timeout: 30s
+      retries: 5
+
+volumes:
+  pgdata:
+  redis:
